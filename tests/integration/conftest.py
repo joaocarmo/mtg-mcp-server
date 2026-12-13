@@ -35,7 +35,7 @@ SEVENTEEN_LANDS_BASE = "https://www.17lands.com"
 EDHREC_BASE = "https://json.edhrec.com"
 MOXFIELD_BASE = "https://api2.moxfield.com"
 MTGGOLDFISH_BASE = "https://www.mtggoldfish.com"
-RULES_URL = "https://media.wizards.com/2026/downloads/MagicCompRules%2020260925.txt"
+RULES_URL = "https://media.wizards.com/2026/downloads/MagicCompRules%2020261106.txt"
 
 
 def _load_json(path: Path) -> dict | list:
