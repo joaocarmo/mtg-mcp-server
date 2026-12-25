@@ -27,6 +27,8 @@ Work test-first. Write a failing test against a fixture or mock, then implement.
 | `mise run dev` | MCP Inspector on :6274 |
 | `mise run serve` | Run the server over stdio |
 
+GitHub Actions workflows reference actions by version tag, and `.github/workflows/actions.lock` pins each tag to a commit. If you change a `uses:` line, run [`gh actions-lock`](https://github.com/github/gh-actions-lock) and commit the updated lockfile. CI fails when the lockfile is out of date.
+
 ## Code style
 
 - ruff for lint and format; ty for type checking.
