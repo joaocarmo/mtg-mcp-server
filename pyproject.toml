@@ -57,7 +57,7 @@ Changelog = "https://github.com/joaocarmo/mtg-mcp-server/blob/main/CHANGELOG.md"
 mtg-mcp-server = "mtg_mcp_server.server:main"
 
 [build-system]
-requires = ["uv_build>=0.13,<0.14"]
+requires = ["uv_build>=0.14,<0.15"]
 build-backend = "uv_build"
 
 # ---------------------------------------------------------------------------
