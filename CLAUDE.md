@@ -31,7 +31,7 @@ mise run serve            # Run server via stdio
 - Workflows: `test:quick` is enough (AsyncMock, no HTTP).
 - Before any PR: `check`, plus `test:live` for data-layer PRs.
 
-**CI:** PRs to main run `check` + `live-tests` + `build` + `security` in parallel. Pushes to main skip live tests (already validated on the PR).
+**CI:** PRs to main run `check` + `live-tests` + `build` + `security` + `lockfile` in parallel. Pushes to main skip live tests (already validated on the PR).
 
 ## Conventions
 
@@ -58,6 +58,7 @@ Architecture and patterns: @docs/ARCHITECTURE.md (layers, client lifecycle, erro
 - 17Lands rate-limits aggressively (1 req/s max); cache everything.
 - Always `uv run python3`, never bare `python3`.
 - `Client.call_tool()` returns a `CallToolResult` (not subscriptable): read `.content[0].text`. For error tests, pass `raise_on_error=False` and check `.is_error`.
+- Workflows reference actions by version tag; `.github/workflows/actions.lock` pins each tag to a commit. After changing a `uses:` line, run `gh actions-lock` and commit the lockfile; never edit it by hand.
 
 ## Git workflow
 
