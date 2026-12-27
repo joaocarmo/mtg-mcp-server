@@ -1,6 +1,8 @@
 """Tests for the natural-language MTG query parser."""
 
 import pytest
+from hypothesis import given
+from hypothesis import strategies as st
 
 from mtg_mcp_server.utils.query_parser import QueryFilters, parse_query
 
@@ -221,3 +223,16 @@ class TestTypeSingularization:
     def test_artifacts_becomes_artifact(self) -> None:
         result = parse_query("3-drop artifacts")
         assert "Artifact" in result.type_contains
+
+
+class TestAnyText:
+    """parse_query accepts any text."""
+
+    @pytest.mark.parametrize("suffix", ["-drop", "-drop creatures"])
+    def test_too_long_number_is_a_text_search(self, suffix: str) -> None:
+        query = f"{'9' * 310}{suffix}"
+        assert parse_query(query).text_contains == (query,)
+
+    @given(st.text() | st.from_regex(r"\d+[- ]?drops?( \w+)?", fullmatch=True))
+    def test_any_text_has_a_description(self, query: str) -> None:
+        assert parse_query(query).description

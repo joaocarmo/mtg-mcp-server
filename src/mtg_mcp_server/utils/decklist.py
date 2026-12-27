@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import re
 
-_QTY_RE = re.compile(r"^(\d+)x?\s+(.+)$")
+_QTY_RE = re.compile(r"^(\d{1,9})x?\s+(.+)$")
 
 
 def parse_decklist(entries: list[str]) -> list[tuple[int, str]]:

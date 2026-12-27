@@ -8,8 +8,8 @@ import re
 from dataclasses import dataclass
 
 # Pre-compiled patterns for N-drop queries
-_NDROP_TYPE_RE = re.compile(r"(\d+)[- ]?drops?\s+(\w+)", re.IGNORECASE)
-_NDROP_RE = re.compile(r"(\d+)[- ]?drops?$", re.IGNORECASE)
+_NDROP_TYPE_RE = re.compile(r"(\d{1,9})[- ]?drops?\s+(\w+)", re.IGNORECASE)
+_NDROP_RE = re.compile(r"(\d{1,9})[- ]?drops?$", re.IGNORECASE)
 
 # Type word singularization: plural -> singular (title-cased for type_line matching)
 _TYPE_SINGULAR: dict[str, str] = {

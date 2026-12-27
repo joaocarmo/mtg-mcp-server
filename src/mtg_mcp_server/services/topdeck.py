@@ -14,7 +14,7 @@ import structlog
 from cachetools import TTLCache
 from pydantic import ValidationError
 
-from mtg_mcp_server.services.base import BaseClient, ServiceError
+from mtg_mcp_server.services.base import BaseClient, ServiceError, path_segment
 from mtg_mcp_server.services.cache import async_cached
 from mtg_mcp_server.types import TopDeckPlayer, TopDeckTournament
 
@@ -158,7 +158,9 @@ class TopDeckClient(BaseClient):
         """
         log.debug("get_player", tid=tid, player_id=player_id)
         try:
-            response = await self._get(f"/v2/tournaments/{tid}/players/{player_id}")
+            response = await self._get(
+                f"/v2/tournaments/{path_segment(tid)}/players/{path_segment(player_id)}"
+            )
         except ServiceError as exc:
             if exc.status_code == 404:
                 raise TournamentNotFoundError(
