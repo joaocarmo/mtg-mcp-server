@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [5.2.1] - 2026-12-27
+
+v5.2.1 hardens API requests against crafted IDs and stops `budget_upgrade` from timing out.
+
 ### Changed
 - The fallback Comprehensive Rules URL points to the 6 November 2026 file. The server uses it only when it cannot find the current file on the official rules page.
 
@@ -17,6 +21,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - An ID, set code or format with a `/`, `?`, `#` or `..` can no longer request another address on the same API. It is encoded or rejected. This covers the Scryfall, Commander Spellbook, Moxfield, MTGGoldfish and TopDeck.gg tools.
 - A card quantity or an "N-drop" number with more than 9 digits is read as text. Before, a very long number stopped the tool with a Python error.
 - `budget_upgrade` looks up prices in bulk data first and calls Scryfall only for cards bulk data lacks. Before, it made 1 live Scryfall call per EDHREC staple (often 200+), hit Scryfall's rate limit and timed out.
+
+[5.2.1]: https://github.com/joaocarmo/mtg-mcp-server/compare/v5.2.0...v5.2.1
 
 ## [5.2.0] - 2026-10-28
 
