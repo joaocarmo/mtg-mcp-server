@@ -16,8 +16,7 @@ If you discover a security vulnerability in this project, please report it throu
 
 ### Response Timeline
 
-- **Acknowledgement**: Within 48 hours of report submission
-- **Assessment**: Within 1 week
+- **First reply**: Within 14 days of report submission
 - **Fix**: Depends on severity; critical issues prioritised
 
 ## Scope
