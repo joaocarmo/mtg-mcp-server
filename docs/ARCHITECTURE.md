@@ -98,7 +98,7 @@ All HTTP clients extend `BaseClient`: an `httpx.AsyncClient` with configurable t
 | Integration | `tests/integration/` | Full orchestrator with all backends respx-mocked; catches registration/namespacing issues. `@pytest.mark.integration` |
 | Live | `tests/live/` | Real server subprocess over stdio, real APIs; catches data quirks that fixtures miss. `@pytest.mark.live`, skipped by default |
 
-`Client.call_tool()` returns a `CallToolResult`: read `.content[0].text`; for error cases pass `raise_on_error=False` and check `.is_error`. Commands and gates: see CLAUDE.md / CONTRIBUTING.md.
+`Client.call_tool()` returns a `CallToolResult`: read `.content[0].text`; for error cases pass `raise_on_error=False` and check `.is_error`. Commands and gates: see AGENTS.md / CONTRIBUTING.md.
 
 ## 7. Decisions log
 
@@ -126,4 +126,4 @@ All HTTP clients extend `BaseClient`: an `httpx.AsyncClient` with configurable t
 | Fragile sources | EDHREC, Moxfield, MTGGoldfish behind flags, tagged beta, cached aggressively | Undocumented/scraped; can break without notice |
 | TopDeck.gg | Mounted only with an API key; no workflow uses it | Keys are free but per user, and the terms forbid shipping one. Without a key the tools could only fail |
 | HTML parsing | selectolax | Fast, tiny; used only by `services/mtggoldfish.py` |
-| Parallel development | Worktree agents on exclusive files; shared files scaffolded first | Agents rewrite whole files; see CLAUDE.md Git Workflow |
+| Parallel development | Worktree agents on exclusive files; shared files scaffolded first | Agents rewrite whole files; see AGENTS.md Git workflow |

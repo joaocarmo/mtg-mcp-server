@@ -29,6 +29,10 @@ Work test-first. Write a failing test against a fixture or mock, then implement.
 
 GitHub Actions workflows reference actions by version tag, and `.github/workflows/actions.lock` pins each tag to a commit. If you change a `uses:` line, run [`gh actions-lock`](https://github.com/github/gh-actions-lock) and commit the updated lockfile. CI fails when the lockfile is out of date.
 
+`exclude-newer` in `pyproject.toml` makes uv ignore a version that is less than 1 day old.
+
+Follow the [code of conduct](https://github.com/joaocarmo/.github/blob/main/CODE_OF_CONDUCT.md).
+
 ## Code style
 
 - ruff for lint and format; ty for type checking.

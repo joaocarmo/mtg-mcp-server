@@ -1,8 +1,22 @@
-# MTG MCP Server
+# AGENTS.md
 
-Unified MCP server providing Magic: The Gathering data to AI assistants. Composes Scryfall, Commander Spellbook, 17Lands, EDHREC, Moxfield, MTGGoldfish and TopDeck.gg into one server using FastMCP's provider/mount architecture.
+Instructions for coding agents working on `mtg-mcp-server`, a unified MCP server providing Magic: The Gathering data to AI assistants. Composes Scryfall, Commander Spellbook, 17Lands, EDHREC, Moxfield, MTGGoldfish and TopDeck.gg into one server using FastMCP's provider/mount architecture.
 
 Prerequisite: [mise](https://mise.jdx.dev); `mise install` gets everything else.
+
+## Read when you need them
+
+- [CONTRIBUTING.md](CONTRIBUTING.md): first, before any change. Setup, workflow, code style and testing.
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): before you add or move code. Layers, client lifecycle, error flow, testing tiers, FastMCP patterns and decisions.
+- [docs/TOOL_DESIGN.md](docs/TOOL_DESIGN.md): before you add or change a tool, prompt or resource.
+- [docs/SERVICE_CONTRACTS.md](docs/SERVICE_CONTRACTS.md): before you change a service. Endpoints, auth, rate limits, quirks and flags for each backend.
+- [docs/DATA_SOURCES.md](docs/DATA_SOURCES.md): before you add a backend. Sources evaluated, stability and status.
+- [docs/CACHING_DESIGN.md](docs/CACHING_DESIGN.md): before you change a cache. TTL strategy, TTLs per method and the bulk data layer.
+
+## Limits
+
+- Never merge a PR, publish a release, or weaken a check to make it pass.
+- Never edit `uv.lock`, `mise.lock` or `.github/workflows/actions.lock` by hand. `uv lock`, `mise lock` and `gh actions-lock` write them.
 
 ## Commands
 
@@ -35,8 +49,6 @@ mise run serve            # Run server via stdio
 
 ## Conventions
 
-Architecture and patterns: @docs/ARCHITECTURE.md (layers, client lifecycle, error flow, testing tiers, decisions).
-
 - TDD: write the failing test first. Tests use respx against fixtures in `tests/fixtures/` (captured real JSON). Never hit live APIs outside `tests/live/`.
 - Modern typing (`list[str]`, `str | None`); zero ty errors; no `Any`, use `Unknown` or proper types.
 - structlog everywhere, one bound logger per service, logging to stderr.
@@ -58,7 +70,7 @@ Architecture and patterns: @docs/ARCHITECTURE.md (layers, client lifecycle, erro
 - 17Lands rate-limits aggressively (1 req/s max); cache everything.
 - Always `uv run python3`, never bare `python3`.
 - `Client.call_tool()` returns a `CallToolResult` (not subscriptable): read `.content[0].text`. For error tests, pass `raise_on_error=False` and check `.is_error`.
-- Workflows reference actions by version tag; `.github/workflows/actions.lock` pins each tag to a commit. After changing a `uses:` line, run `gh actions-lock` and commit the lockfile; never edit it by hand.
+- Workflows reference actions by version tag; `.github/workflows/actions.lock` pins each tag to a commit. After changing a `uses:` line, run `gh actions-lock` and commit the lockfile.
 
 ## Git workflow
 
@@ -111,11 +123,3 @@ All backends are implemented; none are stubbed. 61 tools (incl. `ping`; 65 with 
 ## Environment
 
 Copy `.env.example` to `.env`. All values have defaults. The only credential is the optional `MTG_MCP_TOPDECK_API_KEY`; the `topdeck_` tools mount only when it is set. Every setting uses the `MTG_MCP_` prefix.
-
-## Key references
-
-- @docs/ARCHITECTURE.md: architecture, FastMCP patterns, decisions
-- @docs/TOOL_DESIGN.md: tools, prompts, resources
-- @docs/SERVICE_CONTRACTS.md: per-backend endpoints, auth, rate limits, quirks, flags
-- @docs/DATA_SOURCES.md: sources evaluated, stability, status
-- @docs/CACHING_DESIGN.md: TTL strategy, per-method TTLs, bulk data layer
