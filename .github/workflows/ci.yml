@@ -9,8 +9,12 @@ on:
 permissions:
   contents: read
 
+env:
+  # Fails when uv.lock does not match pyproject.toml, where uv would update it.
+  UV_LOCKED: "1"
+
 jobs:
-  check:
+  test:
     runs-on: ubuntu-latest
     strategy:
       matrix:
@@ -40,14 +44,19 @@ jobs:
       - name: Test
         run: mise run test
 
-  # Single required status check for the ruleset, independent of the matrix.
-  check-gate:
-    name: check
+  # The ruleset requires this job, so a change to the jobs it needs changes nothing there.
+  # live-tests is left out on purpose: an outage of a real API must not block a merge.
+  check:
+    # Without this, a failed job would skip the check, and GitHub counts a skipped check as passed.
     if: always()
-    needs: check
+    needs: [test, build, security]
     runs-on: ubuntu-latest
+    permissions: {}
     steps:
-      - run: test "${{ needs.check.result }}" = success
+      - name: Require every job to succeed
+        env:
+          NEEDS: ${{ toJSON(needs) }}
+        run: jq -e 'all(.[]; .result == "success")' <<<"$NEEDS"
 
   lockfile:
     runs-on: ubuntu-latest
