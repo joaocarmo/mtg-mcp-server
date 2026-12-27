@@ -15,7 +15,7 @@ import structlog
 from cachetools import TTLCache
 from selectolax.lexbor import LexborHTMLParser, LexborNode
 
-from mtg_mcp_server.services.base import BaseClient, ServiceError
+from mtg_mcp_server.services.base import BaseClient, ServiceError, path_segment
 from mtg_mcp_server.services.cache import async_cached
 from mtg_mcp_server.types import (
     GoldfishArchetype,
@@ -116,7 +116,7 @@ class MTGGoldfishClient(BaseClient):
         format = format.lower()
         log.debug("get_metagame", format=format)
         try:
-            response = await self._get(f"/metagame/{format}/full")
+            response = await self._get(f"/metagame/{path_segment(format)}/full")
         except ServiceError as exc:
             if exc.status_code == 404:
                 raise FormatNotFoundError(
@@ -160,7 +160,7 @@ class MTGGoldfishClient(BaseClient):
         log.debug("get_archetype", format=format, archetype=archetype, slug=url_slug)
 
         try:
-            response = await self._get(f"/archetype/{url_slug}")
+            response = await self._get(f"/archetype/{path_segment(url_slug)}")
         except ServiceError as exc:
             if exc.status_code == 404:
                 raise ArchetypeNotFoundError(
@@ -221,7 +221,7 @@ class MTGGoldfishClient(BaseClient):
         format = format.lower()
         log.debug("get_format_staples", format=format, limit=limit)
         try:
-            response = await self._get(f"/format-staples/{format}")
+            response = await self._get(f"/format-staples/{path_segment(format)}")
         except ServiceError as exc:
             if exc.status_code == 404:
                 raise FormatNotFoundError(

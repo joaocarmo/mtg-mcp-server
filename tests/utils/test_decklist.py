@@ -1,5 +1,8 @@
 """Tests for decklist parsing utility."""
 
+from hypothesis import given
+from hypothesis import strategies as st
+
 from mtg_mcp_server.utils.decklist import parse_decklist
 
 
@@ -49,3 +52,13 @@ class TestParseDecklist:
     def test_card_with_apostrophe(self) -> None:
         result = parse_decklist(["1x Urza's Saga"])
         assert result == [(1, "Urza's Saga")]
+
+    def test_too_long_quantity_is_part_of_the_name(self) -> None:
+        entry = f"{'9' * 5000} Island"
+        assert parse_decklist([entry]) == [(1, entry)]
+
+    @given(st.text() | st.from_regex(r"\d+x?\s+\w+", fullmatch=True))
+    def test_any_text_gives_at_most_one_named_card(self, entry: str) -> None:
+        parsed = parse_decklist([entry])
+        assert len(parsed) == (1 if entry.strip() else 0)
+        assert all(name for _, name in parsed)

@@ -9,6 +9,7 @@ from __future__ import annotations
 import asyncio
 import time
 from typing import TYPE_CHECKING, Self
+from urllib.parse import quote
 
 import httpx
 import structlog
@@ -79,6 +80,19 @@ def _wait_for_retry_after(retry_state: RetryCallState) -> float:
     if isinstance(exc, ServiceError) and exc.status_code == 429:
         return 1.0  # 429 without Retry-After: conservative 1s default
     return wait_exponential(multiplier=1, min=1, max=30)(retry_state)
+
+
+def path_segment(value: str) -> str:
+    """Encode a caller's value as 1 URL path segment.
+
+    Without this, an ID such as ``"../users/x"`` requests another endpoint.
+
+    Raises:
+        ServiceError: If the value is empty, ``"."`` or ``".."``. Encoding does not change these.
+    """
+    if value in ("", ".", ".."):
+        raise ServiceError(f"Invalid ID: '{value}'", status_code=None)
+    return quote(value, safe="")
 
 
 class BaseClient:

@@ -54,6 +54,7 @@ mise run serve            # Run server via stdio
 - structlog everywhere, one bound logger per service, logging to stderr.
 - Services raise typed exceptions. Providers and `workflows/server.py` convert them with `raise ToolError("<actionable message>") from exc` (`fastmcp.exceptions`, B904); never construct `is_error` by hand.
 - Workflows are pure async functions (no MCP imports) that handle partial failure. Test them with `unittest.mock.AsyncMock`, not respx.
+- Put a caller's value in a URL path only through `path_segment()` (`services/base.py`), and add the call to `tests/services/test_path_segments.py`.
 - Optional numeric fields: use `is not None`, never truthiness (`0`/`0.0` are valid).
 - Pydantic v2: `.model_validate()`, not `.parse_obj()`.
 - Every service method uses `@async_cached` with a class-level `TTLCache`. Add each new cache to the autouse `_clear_caches` fixture in `tests/conftest.py`.

@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from cachetools import TTLCache
 
-from mtg_mcp_server.services.base import BaseClient, ServiceError
+from mtg_mcp_server.services.base import BaseClient, ServiceError, path_segment
 from mtg_mcp_server.services.cache import _decklist_key, async_cached
 from mtg_mcp_server.types import BracketEstimate, Combo, ComboCard, ComboResult, DecklistCombos
 
@@ -155,7 +155,7 @@ class SpellbookClient(BaseClient):
             ComboNotFoundError: If the combo ID does not exist.
         """
         try:
-            response = await self._get(f"/variants/{combo_id}/")
+            response = await self._get(f"/variants/{path_segment(combo_id)}/")
         except ServiceError as exc:
             if exc.status_code == 404:
                 raise ComboNotFoundError(f"Combo not found: '{combo_id}'", status_code=404) from exc

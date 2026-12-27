@@ -13,7 +13,7 @@ from typing import TYPE_CHECKING
 import structlog
 from cachetools import TTLCache
 
-from mtg_mcp_server.services.base import BaseClient, ServiceError
+from mtg_mcp_server.services.base import BaseClient, ServiceError, path_segment
 from mtg_mcp_server.services.cache import async_cached
 from mtg_mcp_server.types import (
     MoxfieldCard,
@@ -111,7 +111,7 @@ class MoxfieldClient(BaseClient):
         log.debug("get_deck", deck_id=deck_id)
 
         try:
-            response = await self._get(f"/v3/decks/all/{deck_id}")
+            response = await self._get(f"/v3/decks/all/{path_segment(deck_id)}")
         except ServiceError as exc:
             if exc.status_code in (403, 404):
                 raise DeckNotFoundError(

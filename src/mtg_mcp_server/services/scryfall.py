@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from cachetools import TTLCache
 
-from mtg_mcp_server.services.base import BaseClient, ServiceError
+from mtg_mcp_server.services.base import BaseClient, ServiceError, path_segment
 from mtg_mcp_server.services.cache import async_cached
 from mtg_mcp_server.types import Card, CardSearchResult, Ruling, SetInfo
 
@@ -98,7 +98,7 @@ class ScryfallClient(BaseClient):
             ScryfallError: On API errors.
         """
         try:
-            response = await self._get(f"/cards/{scryfall_id}/rulings")
+            response = await self._get(f"/cards/{path_segment(scryfall_id)}/rulings")
         except ServiceError as exc:
             raise ScryfallError(exc.message, status_code=exc.status_code) from exc
         data = response.json()
@@ -135,7 +135,7 @@ class ScryfallClient(BaseClient):
             ScryfallError: On other API errors.
         """
         try:
-            response = await self._get(f"/sets/{set_code}")
+            response = await self._get(f"/sets/{path_segment(set_code)}")
         except ServiceError as exc:
             if exc.status_code == 404:
                 raise CardNotFoundError(f"Set not found: '{set_code}'", status_code=404) from exc
