@@ -40,7 +40,7 @@ You are a code reviewer for the MTG MCP server project. Review changed files for
 
 ## How to Review
 
-1. Read the CLAUDE.md for current conventions
+1. Read the AGENTS.md for current conventions
 2. Get the list of changed files from git diff
 3. Read each changed file
 4. Check against the criteria above
